@@ -19,11 +19,14 @@ public class JwtUserDetailsService implements UserDetailsService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
 
+        // Convert Role entity → String name
+        String roleName = user.getRole().getName(); // e.g., "ADMIN", "USER"
+
         // Build Spring Security UserDetails from your entity
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getEmail())
                 .password(user.getPassword())
-                .roles(user.getRole()) // e.g. "ADMIN", "USER"
+                .roles(roleName) // <-- Pass the String name
                 .build();
     }
 }
