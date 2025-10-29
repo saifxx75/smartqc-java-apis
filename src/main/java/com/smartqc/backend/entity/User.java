@@ -23,10 +23,8 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    // 👇 Foreign key column name will be roleId
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "roleId", nullable = false)
-    private Role role;
+    @Column(name = "role_name", nullable = false)
+    private String roleName;
 
     private boolean emailVerified = false;
 
@@ -48,8 +46,8 @@ public class User {
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
 
-    public Role getRole() { return role; }
-    public void setRole(Role role) { this.role = role; }
+    public String getRoleName() { return roleName; }
+    public void setRoleName(String roleName) { this.roleName = roleName; }
 
     public boolean isEmailVerified() { return emailVerified; }
     public void setEmailVerified(boolean emailVerified) { this.emailVerified = emailVerified; }
