@@ -20,10 +20,10 @@ public class UserService {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 
         // Set default role as USER
-        Role defaultRole = roleRepository.findByName("USER")
-                .orElseThrow(() -> new RuntimeException("Default role USER not found"));
+        Role defaultRole = roleRepository.findByName("User")
+                .orElseThrow(() -> new RuntimeException("Default role User not found"));
 
-        user.setRole(defaultRole);
+        user.setRoleName("User");
         return userRepository.save(user);
     }
 
@@ -36,7 +36,7 @@ public class UserService {
         existing.setFirstName(user.getFirstName());
         existing.setLastName(user.getLastName());
         existing.setEmail(user.getEmail());
-        existing.setRole(user.getRole());
+        existing.setRoleName(user.getRoleName());
         return userRepository.save(existing);
     }
 

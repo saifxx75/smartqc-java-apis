@@ -15,19 +15,19 @@ public class RoleController {
     private RoleService roleService;
 
     // Create Role
-    @PostMapping("/create")
+    @PostMapping("/createRole")
     public Role createRole(@RequestBody Role role) {
         return roleService.createRole(role);
     }
 
     // Get All Roles
-    @GetMapping("/getAll")
+    @GetMapping("/getAllRoles")
     public List<Role> getAllRoles() {
         return roleService.getAllRoles();
     }
 
     // Delete Role by ID
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/deleteRoleByRoleId/{id}")
     public String deleteRole(@PathVariable Long id) {
         roleService.deleteRole(id);
         return "Role deleted successfully";
